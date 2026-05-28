@@ -1,0 +1,74 @@
+[
+  {
+    "department": "Engineering",
+    "team_size": 45,
+    "quarterly_revenue_usd": 2800000,
+    "annual_growth_pct": 22.5,
+    "key_projects": ["AI Platform", "Data Pipeline v3", "Mobile SDK"],
+    "avg_tenure_years": 3.2,
+    "satisfaction_score": 4.3
+  },
+  {
+    "department": "Sales",
+    "team_size": 30,
+    "quarterly_revenue_usd": 4500000,
+    "annual_growth_pct": 18.0,
+    "key_projects": ["Enterprise Expansion", "APAC Launch", "Partner Program"],
+    "avg_tenure_years": 2.8,
+    "satisfaction_score": 4.1
+  },
+  {
+    "department": "Marketing",
+    "team_size": 20,
+    "quarterly_revenue_usd": 1200000,
+    "annual_growth_pct": 15.3,
+    "key_projects": ["Brand Refresh", "Content Strategy", "SEO Optimization"],
+    "avg_tenure_years": 2.5,
+    "satisfaction_score": 4.5
+  },
+  {
+    "department": "Product",
+    "team_size": 15,
+    "quarterly_revenue_usd": 0,
+    "annual_growth_pct": 0,
+    "key_projects": ["UX Redesign", "Feature Prioritization", "User Research"],
+    "avg_tenure_years": 3.0,
+    "satisfaction_score": 4.6
+  },
+  {
+    "department": "Customer Success",
+    "team_size": 25,
+    "quarterly_revenue_usd": 800000,
+    "annual_growth_pct": 12.0,
+    "key_projects": ["Onboarding Automation", "Health Score System", "NPS Improvement"],
+    "avg_tenure_years": 2.1,
+    "satisfaction_score": 4.2
+  },
+  {
+    "department": "Data Science",
+    "team_size": 12,
+    "quarterly_revenue_usd": 600000,
+    "annual_growth_pct": 35.0,
+    "key_projects": ["Recommendation Engine", "Churn Prediction", "A/B Testing Platform"],
+    "avg_tenure_years": 2.7,
+    "satisfaction_score": 4.7
+  },
+  {
+    "department": "Operations",
+    "team_size": 18,
+    "quarterly_revenue_usd": 300000,
+    "annual_growth_pct": 8.5,
+    "key_projects": ["Process Automation", "Vendor Management", "Cost Optimization"],
+    "avg_tenure_years": 4.1,
+    "satisfaction_score": 3.9
+  },
+  {
+    "department": "Finance",
+    "team_size": 10,
+    "quarterly_revenue_usd": 0,
+    "annual_growth_pct": 0,
+    "key_projects": ["Budget Planning", "Revenue Forecasting", "Compliance Audit"],
+    "avg_tenure_years": 3.8,
+    "satisfaction_score": 4.0
+  }
+]

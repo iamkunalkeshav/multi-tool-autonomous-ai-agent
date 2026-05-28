@@ -1,0 +1,16 @@
+product_id,name,category,price_usd,stock_quantity,rating,reviews_count,launch_year,is_active
+P001,CloudAI Pro Suite,Software,299.99,unlimited,4.8,1250,2024,true
+P002,DataStream Connector,Integration,149.99,unlimited,4.5,830,2023,true
+P003,SecureVault Enterprise,Security,499.99,unlimited,4.9,2100,2022,true
+P004,Analytics Dashboard Pro,Analytics,199.99,unlimited,4.6,950,2024,true
+P005,API Gateway Plus,Infrastructure,349.99,unlimited,4.4,670,2023,true
+P006,ML Pipeline Builder,Machine Learning,599.99,unlimited,4.7,1500,2024,true
+P007,DevOps Toolkit,Developer Tools,99.99,unlimited,4.3,2800,2021,true
+P008,Customer 360 Platform,CRM,249.99,unlimited,4.5,1100,2023,true
+P009,Real-time Monitoring Hub,Observability,179.99,unlimited,4.6,890,2024,true
+P010,Compliance Manager,Governance,399.99,unlimited,4.2,450,2023,true
+P011,Edge Computing SDK,IoT,129.99,unlimited,4.1,320,2024,true
+P012,NLP Toolkit Pro,Machine Learning,449.99,unlimited,4.8,1800,2024,true
+P013,Workflow Automator,Automation,159.99,unlimited,4.4,720,2023,true
+P014,Data Warehouse Lite,Storage,79.99,unlimited,4.0,1600,2022,false
+P015,Legacy API Bridge,Integration,89.99,unlimited,3.8,950,2020,false

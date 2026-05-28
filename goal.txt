@@ -1,0 +1,177 @@
+Build a complete GitHub-ready project named `multi-tool-autonomous-ai-agent` using Python.
+
+Goal:
+Create a production-quality autonomous AI agent system that uses LangChain + LangGraph + OpenAI GPT-4 class models to decompose user goals into multiple reasoning steps, route dynamically across tools, maintain long conversation context with summarizing memory, and compare performance against a baseline ReAct agent.
+
+Project requirements:
+1. Core stack
+- Python 3.11+
+- LangChain
+- LangGraph
+- OpenAI chat model integration
+- dotenv for environment variables
+- Pydantic for typed state/models
+- Rich logging or structured logging
+- Streamlit frontend OR polished CLI with interactive session mode
+- pytest for tests
+
+2. Main features
+- Accept a natural-language user goal
+- Decompose the goal into substeps
+- Execute a LangGraph workflow with at least these nodes:
+  - input_preprocessor
+  - planner
+  - tool_router
+  - web_search_tool
+  - calculator_tool
+  - structured_data_tool
+  - tool_result_validator
+  - memory_summarizer
+  - response_generator
+  - end_or_continue_decision
+- Use conditional edges in LangGraph to decide next node based on current state
+- Track reasoning steps in state
+- Support at least 15-step autonomous execution before stopping
+- Add loop protection and max-iteration protection
+- Add tool-call validation so invalid tool selections are rejected or corrected
+- Preserve context across long chats using ConversationSummaryBufferMemory
+- Include token-aware summarization logic
+- Support at least 20-turn conversations in demo mode
+- Show reduced context size through summarization statistics
+- Implement a baseline ReAct-style agent for comparison
+- Add an evaluation script comparing:
+  - tool selection accuracy
+  - number of invalid tool calls
+  - token usage
+  - latency
+  - completion quality on a small benchmark task set
+
+3. Tools to implement
+- Web search tool:
+  - use a pluggable provider interface
+  - default to Tavily or SerpAPI if API key exists
+  - otherwise provide a mock/local fallback
+- Calculator tool:
+  - safe arithmetic and basic statistics
+- Structured data retrieval tool:
+  - query from a local JSON/CSV knowledge source such as company metrics, product catalog, or benchmark dataset
+- All tools must return structured responses with status, inputs, outputs, confidence, and error fields
+
+4. LangGraph design
+- Use a typed AgentState model
+- Include fields like:
+  - user_goal
+  - messages
+  - current_plan
+  - current_step
+  - step_history
+  - selected_tool
+  - tool_input
+  - tool_output
+  - validation_status
+  - memory_summary
+  - final_answer
+  - iteration_count
+  - token_usage
+  - error
+- Add conditional routing:
+  - if no tool needed -> response_generator
+  - if tool needed -> selected tool node
+  - if validation fails -> planner or router retry
+  - if goal complete -> end
+  - else -> continue
+- Keep graph modular and readable
+
+5. Memory
+- Use ConversationSummaryBufferMemory for long-running dialogue
+- Add a memory manager wrapper that logs:
+  - raw message count
+  - summary updates
+  - approximate token reduction
+- Display how summarization reduces prompt size over time
+
+6. Evaluation and benchmarking
+- Create a benchmark dataset of at least 10 realistic user tasks
+- Run both:
+  - baseline_react_agent
+  - langgraph_multi_tool_agent
+- Save results to CSV
+- Produce a markdown evaluation report with:
+  - aggregate metrics
+  - examples of corrected wrong tool calls
+  - cases where summarization helped preserve context
+- Include reproducible scripts
+
+7. Frontend / UX
+- Build either:
+  A) Streamlit app with:
+     - goal input
+     - chat history
+     - graph step trace
+     - tool usage panel
+     - memory summary panel
+     - benchmark results page
+  OR
+  B) advanced CLI using Rich with step-by-step trace panels
+- The UI must look polished and recruiter-friendly
+
+8. Project structure
+Create:
+- `app/`
+- `app/graph/`
+- `app/tools/`
+- `app/memory/`
+- `app/evals/`
+- `app/models/`
+- `app/ui/`
+- `data/`
+- `tests/`
+- `outputs/`
+- `README.md`
+- `.env.example`
+- `requirements.txt`
+- `pyproject.toml` if useful
+
+9. README requirements
+Write a strong GitHub README with:
+- project overview
+- resume-aligned impact statement
+- architecture diagram in Mermaid
+- feature list
+- tech stack
+- folder structure
+- setup instructions
+- environment variables
+- how to run app
+- how to run benchmarks
+- sample prompts
+- sample execution trace
+- evaluation summary
+- future improvements
+- screenshots placeholders with file paths
+- concise resume-ready bullets
+
+10. Documentation quality
+- Add docstrings
+- Add comments only where useful
+- Add type hints everywhere practical
+- Keep code production-style, modular, and easy to explain in interviews
+
+11. Testing
+- Unit tests for tools
+- At least one graph flow test
+- One evaluation smoke test
+
+12. Deliverables
+Generate all source code, README, sample data, tests, and helper scripts.
+Make the app runnable after:
+- `pip install -r requirements.txt`
+- `.env` setup
+- one command to launch UI
+- one command to run benchmark
+
+13. Output quality
+- Prefer clean, maintainable code over unnecessary complexity
+- Make the project impressive for recruiters hiring backend / AI engineers
+- Ensure the repo looks realistic, not toy-level
+- Add a polished architecture explanation suitable for GitHub
